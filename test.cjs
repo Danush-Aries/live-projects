@@ -1,0 +1,14 @@
+const assert=require('node:assert/strict');
+const E=require('./lab.js');
+assert.equal(E.drift('same text','same text').drift_score,.15);
+assert.equal(E.drift('different','same').heuristic_risk,'high');
+assert.equal(E.cost('gpt-4o-mini','1000','500','100').estimated_USD,.045);
+assert.throws(()=>E.cost('gpt-4o-mini','-1','1','1'));
+assert.equal(E.regression('a','b','a').pass,false);
+assert.equal(E.regression('a','a','a').pass,true);
+assert.equal(E.regression('{}','invalid','').candidate_json_valid_if_baseline_json,false);
+assert.equal(E.finance('period,revenue,expenses\nJan,10,3\n"Feb, 2",20,5').profit,22);
+assert.throws(()=>E.finance('period,revenue,expenses\nJan,,3'));
+assert.equal(E.retrieve('reset password')[0].id,'kb-001');
+assert.deepEqual(E.retrieve('zzzzzzzz'),[]);
+console.log('11 adapter assertions passed');
